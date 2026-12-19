@@ -1,0 +1,25 @@
+/* Shared header + footer (used on every page) */
+.hdr{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 14px #2d66972a}
+.hdr .in{max-width:1180px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hdr .brand{display:flex;align-items:center;gap:12px;min-width:0;text-decoration:none}
+.hdr .brand img{width:48px;height:48px;flex:none}
+.hdr .brand b{display:block;color:#2d6697;font-size:17px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hdr .btn{display:inline-block;background:#10506f;color:#fff;text-decoration:none;font:700 15px system-ui,sans-serif;padding:10px 26px;border-radius:8px;border:0;flex:none}
+.hdr .btn:hover{background:#0b3d56}
+.ft{background:#12304d;color:#cfe3ee;font-size:14px;line-height:1.7;margin-top:auto}
+.ft *{box-sizing:border-box}
+.ftin{max-width:1180px;margin:0 auto;padding:44px 20px 28px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1.2fr 1.2fr;gap:30px}
+.ft h4{color:#fff;margin:0 0 10px;font-size:15px;letter-spacing:.04em;position:relative;padding-bottom:0}
+.ft h4::after{display:none}
+.ft p{margin:0}.ft a{color:#cfe3ee;text-decoration:none}.ft a:hover{color:#ffd37a;text-decoration:underline}
+.ft b{color:#fff;display:block;font-size:16px;margin:8px 0 4px}
+.fl{width:96px;height:96px;background:#fff;border-radius:50%;padding:4px;object-fit:contain;display:block}
+.ftb{border-top:1px solid #ffffff22;text-align:center;padding:14px 16px;font-size:13px;color:#9fbdd0}
+.ftb a{color:#fff;font-weight:700;letter-spacing:.06em}
+@media(max-width:900px){.ftin{grid-template-columns:1fr 1fr}.ftin .fc:first-child{grid-column:1/-1}}
+@media(max-width:640px){.hdr .in{padding:8px 12px}.hdr .brand img{width:40px;height:40px}.hdr .brand b{font-size:14px}.hdr .btn{padding:9px 16px;font-size:14px}}
+@media(max-width:520px){.ftin{grid-template-columns:1fr;padding:32px 18px 20px}}
+/* pages that only have a card: header on top, footer pinned to the bottom */
+body.pg{margin:0;padding:0;display:flex;flex-direction:column;min-height:100vh}
+body.pg>.card{width:calc(100% - 32px)}
+@media(max-width:640px){body.pg>.card{width:calc(100% - 20px)}}

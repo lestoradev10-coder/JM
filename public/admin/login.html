@@ -12,17 +12,20 @@ img{max-width:100%;height:auto}h1{font-size:clamp(24px,6.5vw,34px);line-height:1
 .row label{display:block;white-space:normal;margin:6px 0}.logo{width:130px}.date{font-size:13px;letter-spacing:2px}h3{margin:26px 0 4px;padding:10px 14px;font-size:16px}
 .c .btn{display:block;width:100%;max-width:340px;margin:10px auto 0;padding:14px 20px}.g{grid-template-columns:1fr}table{font-size:13px}}
 @media(max-width:380px){.card{padding:18px 12px}}</style>
-<div id=v class=card ></div>
-<script>
-(async()=>{
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const id=location.pathname.split('/')[2],v=document.getElementById('v');
-const x=await fetch('/api/p/'+id+location.search);
-if(!x.ok){document.body.textContent=await x.text();return}
-const r=await x.json();
-const rows = [['ID', r.id], ['Phone', r.whatsapp], ['Email', r.email], ['Position', r.job], ['Blood group', r.blood], ['Section', r.sections], ['Year', r.joined]];
-v.innerHTML=`<div class=c><style>td,th{border:0}</style><img class=logo src=/a/koottu-logo.png alt="JM logo" style=width:110px><h2>${esc(r.name)}</h2><table>${rows
-  .map(([l, val]) => `<tr><th>${l}<td>${esc(val || '-')}`)
-  .join('')}</table></div>`;
-})();
-</script>
+<link rel=stylesheet href=/site.css>
+<body class=pg>
+<header class=hdr><div class=in><a class=brand href=/><img src=/a/koottu-logo.png alt="JM Koottu Alumni Association logo"><div><b>JM Koottu Alumni Association</b></div></a><a class=btn href=/#register>Register</a></div></header>
+<div class=card style="max-width:420px;margin-top:8vh;padding:0"><style>body{background:#fff}</style>
+<div class=c style="color:#2d6697;padding:30px 30px 0"><img class=logo src=/a/koottu-logo.png alt="JM logo" style=width:120px><h2 style="margin:8px 0 0">Admin Login</h2><small>JM Alumni Meet 2027</small></div>
+<form method=post action=/api/admin/login style="padding:28px 32px 34px"><p id=e style="color:#c62828;margin:0"></p>
+<p><label><b>Username</b><input name=username autocomplete=username required autofocus></label><p><label><b>Password</b><input type=password name=password autocomplete=current-password required></label>
+<p><button class=btn style=width:100%>Log in</button></form></div>
+<script>if(/[?&]e=1/.test(location.search))document.getElementById("e").textContent="Wrong username or password"</script>
+<footer class=ft><div class=ftin>
+<div class=fc><img src=/a/koottu-logo.png alt="" class=fl><b>JM Koottu Alumni Association</b></div>
+<div class=fc><h4>Address</h4><p>Parannekkad, Tirur<br>Malappuram, Kerala, India<br>676101</p></div>
+<div class=fc><h4>Phone Number</h4><p><a href="tel:+919895442222">+91 9895442222</a></p></div>
+<div class=fc><h4>Email Address</h4><p><a href="mailto:jmkoottu@gmail.com">jmkoottu@gmail.com</a></p></div>
+<div class=fc><h4>Policies</h4><p><a href=/privacy>Privacy Policy</a><br><a href=/refund-policy>Refund &amp; Cancellation Policy</a><br><a href=/terms>Terms &amp; Conditions</a></p></div>
+</div><div class=ftb>&copy; 2027 JM Koottu Alumni Association, Tirur. All rights reserved. &nbsp;|&nbsp; Designed and developed by <a href="https://lestora.com" target=_blank rel=noopener>Lestora</a></div></footer>
+</body></html>

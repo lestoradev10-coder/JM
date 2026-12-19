@@ -1,0 +1,12 @@
+{
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/index" },
+    { "source": "/pay/:i", "destination": "/pay" },
+    { "source": "/demo/:i", "destination": "/demo" },
+    { "source": "/done/:i", "destination": "/done" },
+    { "source": "/p/:i", "destination": "/p" }
+  ],
+  "functions": { "api/index.js": { "includeFiles": "assets/**", "maxDuration": 30 } }
+}

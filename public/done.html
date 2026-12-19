@@ -12,13 +12,15 @@ img{max-width:100%;height:auto}h1{font-size:clamp(24px,6.5vw,34px);line-height:1
 .row label{display:block;white-space:normal;margin:6px 0}.logo{width:130px}.date{font-size:13px;letter-spacing:2px}h3{margin:26px 0 4px;padding:10px 14px;font-size:16px}
 .c .btn{display:block;width:100%;max-width:340px;margin:10px auto 0;padding:14px 20px}.g{grid-template-columns:1fr}table{font-size:13px}}
 @media(max-width:380px){.card{padding:18px 12px}}</style>
+<link rel=stylesheet href=/site.css>
+<body class=pg>
 <div id=v class=card ></div>
 <script>
 (async()=>{
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const id=location.pathname.split('/')[2],qs=location.search,v=document.getElementById('v');
 const x=await fetch('/api/done/'+id+qs);
-if(!x.ok){document.body.textContent=await x.text();return}
+if(!x.ok){document.getElementById("v").textContent=await x.text();return}
 const r=await x.json();
 let inner;
 if (r.status === 'PAID') {
@@ -53,3 +55,4 @@ ${
 v.innerHTML=`<div class=c>${inner}</div>`;
 })();
 </script>
+</body></html>
