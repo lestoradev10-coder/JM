@@ -1,0 +1,39 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JM Alumni Meet 2027</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.5 system-ui,"Noto Sans Malayalam",sans-serif;background:#bfeaf2;min-height:100vh;color:#12303f}
+.card{position:relative;overflow:hidden;background:#fff;max-width:820px;margin:24px auto;padding:40px;border-radius:24px;box-shadow:0 18px 50px #2d669722}.c{text-align:center}h1,h2,h3{color:#2d6697}
+.logo{width:180px;border-radius:18px}.date{color:#2d6697;font-weight:800;font-size:15px;letter-spacing:3px;margin:4px 0}
+.btn{display:inline-block;background:#327ea3;color:#fff;border:0;border-radius:40px;padding:14px 44px;font:700 16px system-ui;text-decoration:none;cursor:pointer}
+h3{background:#d3eef7;color:#2d6697;padding:12px 18px;border-radius:12px;margin:36px 0 6px;font-size:17px}
+.row{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;padding:18px 4px}.row b{font-size:15px}.row small{display:block;color:#587a8a}
+.row label{margin-right:18px;white-space:nowrap}input:not([type=checkbox],[type=radio]),select{width:100%;padding:13px;border:1px solid #a9d2e2;border-radius:10px;font:16px system-ui;background:#f7fcfe}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+img{max-width:100%;height:auto}h1{font-size:clamp(24px,6.5vw,34px);line-height:1.15}
+@media(max-width:640px){body{padding:10px}.card{padding:22px 16px;margin:6px auto;border-radius:18px}.row{grid-template-columns:1fr;gap:6px;padding:12px 2px}
+.row label{display:block;white-space:normal;margin:6px 0}.logo{width:130px}.date{font-size:13px;letter-spacing:2px}h3{margin:26px 0 4px;padding:10px 14px;font-size:16px}
+.c .btn{display:block;width:100%;max-width:340px;margin:10px auto 0;padding:14px 20px}.g{grid-template-columns:1fr}table{font-size:13px}}
+@media(max-width:380px){.card{padding:18px 12px}}</style>
+<div class=card ><div class=c><img class=logo src=/logo.png alt="JM logo" style=width:120px><h1>JM ALUMNI MEET 2027</h1><p class=date>SUNDAY · 24 JANUARY 2027</p><p style="display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0;color:#587a8a;font-size:14px"><img src=/a/jmhss-logo.png alt="" style=width:34px;height:34px>J.M. Higher Secondary School, Parannekkad, Tirur</p><p><span class=req>*</span> Required</p></div><p id=err style=color:#b00></p><style>.req{color:#d32f2f}.sk{display:block;width:calc(100% + 80px);max-width:none;margin:30px -40px -40px}@media(max-width:640px){.sk{width:calc(100% + 32px);margin:24px -16px -22px}}</style><form method=post id=f>
+<h3>A. Personal Details</h3>
+<div class=row><div><b>Full Name (Name During School Days)&nbsp;<span class=req>*</span></b></div><div><input name=name type=text aria-label="Full Name (Name During School Days)" value="" required></div></div>
+<div class=row><div><b>Gender</b></div><div><label><input type=radio name=gender value=Male> Male</label><label><input type=radio name=gender value=Female> Female</label></div></div>
+<div class=row><div><b>WhatsApp Number (with country code)&nbsp;<span class=req>*</span></b></div><div><input name=whatsapp type=tel aria-label="WhatsApp Number (with country code)" value="" required></div></div><div class=row><div><b>Alternative Phone</b></div><div><input name=phone type=tel aria-label="Alternative Phone" value="" ></div></div><div class=row><div><b>Email Address&nbsp;<span class=req>*</span></b></div><div><input name=email type=email aria-label="Email Address" value="" required></div></div><div class=row><div><b>Profession / Occupation</b></div><div><input name=job type=text aria-label="Profession / Occupation" value="" ></div></div>
+<div class=row><div><b>Blood Group</b></div><div><select name=blood aria-label="Blood group"><option value="">Select<option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option><option>Unknown</option></select></div></div>
+<h3>B. School Details</h3>
+<div class=row><div><b>Sections Studied&nbsp;<span class=req>*</span></b></div><div><label><input type=checkbox name=sections value=LP> LP</label><label><input type=checkbox name=sections value=UP> UP</label><label><input type=checkbox name=sections value=HS> HS</label><label><input type=checkbox name=sections value=HSS> HSS</label></div></div>
+<div class=row><div><b>Joining Year</b></div><div><input name=joined type=text aria-label="Joining Year" value="" ></div></div><div class=row><div><b>SSLC Division &amp; Year</b></div><div><input name=sslc type=text aria-label="SSLC Division &amp; Year" value="" ></div></div><div class=row><div><b>Plus Two Division &amp; Year</b></div><div><input name=plus2 type=text aria-label="Plus Two Division &amp; Year" value="" ></div></div><div class=row><div><b>Last Class &amp; Year (if not completed)</b></div><div><input name=last type=text aria-label="Last Class &amp; Year (if not completed)" value="" ></div></div>
+<h3>C. Address</h3><h4>Permanent Address</h4>
+<div class=g><label><b>House Name</b><input name=house type=text aria-label="House Name" value="" ></label><label><b>Native Place</b><input name=native type=text aria-label="Native Place" value="" ></label><label><b>House Number</b><input name=house_no type=text aria-label="House Number" value="" ></label><label><b>Post Office</b><input name=post type=text aria-label="Post Office" value="" ></label><label><b>PIN</b><input name=pin type=text aria-label="PIN" value="" ></label><label><b>District</b><input name=district type=text aria-label="District" value="" ></label><label><b>State</b><input name=state type=text aria-label="State" value="" ></label></div>
+<h4>Current Location</h4><div class=g><label><b>City <span class=req>*</span></b><input name=city type=text aria-label="City" value="" required></label><label><b>Country</b><input name=country type=text aria-label="Country" value="" ></label><label><b>Current Address (optional)</b><input name=address type=text aria-label="Current Address (optional)" value="" ></label></div>
+<h3>D. Consent</h3>
+<div class=row><div><b>Consent to Use Registration Details&nbsp;<span class=req>*</span></b></div><div><label><input type=radio name=consent value=Yes required> Yes, I consent</label><label><input type=radio name=consent value=No> No</label></div></div>
+<p class=c style=margin-top:30px><button class=btn>Register</button></p></form><img class=sk src=/a/skyline.png alt=""></div>
+<script>
+const f=document.getElementById('f'),err=document.getElementById('err');
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;
+try{const r=await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f))});
+const d=await r.json().catch(()=>({}));
+if(r.ok&&d.redirect){location.href=d.redirect;return}
+err.textContent=d.error||'Something went wrong. Please try again.';scrollTo(0,0)}
+catch(_){err.textContent='Something went wrong. Please try again.'}
+b.disabled=false});
+</script>

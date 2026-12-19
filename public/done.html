@@ -1,0 +1,55 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JM Alumni Meet 2027</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.5 system-ui,"Noto Sans Malayalam",sans-serif;background:#bfeaf2;min-height:100vh;color:#12303f}
+.card{position:relative;overflow:hidden;background:#fff;max-width:820px;margin:24px auto;padding:40px;border-radius:24px;box-shadow:0 18px 50px #2d669722}.c{text-align:center}h1,h2,h3{color:#2d6697}
+.logo{width:180px;border-radius:18px}.date{color:#2d6697;font-weight:800;font-size:15px;letter-spacing:3px;margin:4px 0}
+.btn{display:inline-block;background:#327ea3;color:#fff;border:0;border-radius:40px;padding:14px 44px;font:700 16px system-ui;text-decoration:none;cursor:pointer}
+h3{background:#d3eef7;color:#2d6697;padding:12px 18px;border-radius:12px;margin:36px 0 6px;font-size:17px}
+.row{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;padding:18px 4px}.row b{font-size:15px}.row small{display:block;color:#587a8a}
+.row label{margin-right:18px;white-space:nowrap}input:not([type=checkbox],[type=radio]),select{width:100%;padding:13px;border:1px solid #a9d2e2;border-radius:10px;font:16px system-ui;background:#f7fcfe}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+img{max-width:100%;height:auto}h1{font-size:clamp(24px,6.5vw,34px);line-height:1.15}
+@media(max-width:640px){body{padding:10px}.card{padding:22px 16px;margin:6px auto;border-radius:18px}.row{grid-template-columns:1fr;gap:6px;padding:12px 2px}
+.row label{display:block;white-space:normal;margin:6px 0}.logo{width:130px}.date{font-size:13px;letter-spacing:2px}h3{margin:26px 0 4px;padding:10px 14px;font-size:16px}
+.c .btn{display:block;width:100%;max-width:340px;margin:10px auto 0;padding:14px 20px}.g{grid-template-columns:1fr}table{font-size:13px}}
+@media(max-width:380px){.card{padding:18px 12px}}</style>
+<div id=v class=card ></div>
+<script>
+(async()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=location.pathname.split('/')[2],qs=location.search,v=document.getElementById('v');
+const x=await fetch('/api/done/'+id+qs);
+if(!x.ok){document.body.textContent=await x.text();return}
+const r=await x.json();
+let inner;
+if (r.status === 'PAID') {
+  const colors = ['#1d9bd1', '#f5a623', '#e8622c', '#7a5bb5'];
+  const confetti = Array.from(
+    { length: 40 },
+    (_, n) => `<i class=cf style="left:${(n * 37) % 100}%;background:${colors[n % 4]};animation-delay:${(n % 10) / 6}s"></i>`
+  ).join('');
+  inner = `<style>.tick{width:130px;fill:none;stroke:#2d6697;stroke-width:6;stroke-linecap:round}.tick *{stroke-dasharray:300;stroke-dashoffset:300;animation:d 1s forwards}.tick path{animation-delay:.7s}@keyframes d{to{stroke-dashoffset:0}}
+.up{animation:u .8s .9s both}@keyframes u{from{opacity:0;transform:translateY(30px)}}.cf{position:absolute;top:-20px;width:10px;height:16px;animation:fall 3.5s ease-in forwards}@keyframes fall{to{top:105%;transform:rotate(720deg)}}@media(prefers-reduced-motion:reduce){.cf{display:none}}</style>
+${confetti}
+<svg class=tick viewBox="0 0 100 100"><circle cx=50 cy=50 r=45 /><path d="M30 52l14 14 27-30"/></svg>
+<div class=up><h1>Thank you, ${esc(r.name)}!</h1><p>Your registration is successful.</p><p style="display:inline-block;border:2px dashed #2d6697;border-radius:14px;padding:12px 30px">Registration ID<br><b style=font-size:28px>${esc(r.id)}</b></p>${r.mailed ? `<p>A confirmation has been sent to ${esc(r.email)}</p>` : ''}<p><a class=btn href="/">Back to home</a></p></div>`;
+} else if (r.status === 'VERIFY') {
+  inner = `<h1>Thank you, ${esc(r.name)}!</h1><p>We received your payment reference <b>${esc(r.txn_ref)}</b>.<p>Your registration will be confirmed after the organisers check it.<p>Registration ID: <b>${esc(r.id)}</b><p><a class=btn href="/">Back to home</a>`;
+} else {
+  const bad = r.status === 'FAILED';
+  inner = `<style>.ic{width:120px;fill:none;stroke-width:6;stroke-linecap:round}.ic *{stroke-dasharray:300;stroke-dashoffset:300;animation:d 1s forwards}@keyframes d{to{stroke-dashoffset:0}}.ghost{background:#fff;color:#2d6697;border:2px solid #2d6697}.note{background:#fff3f3;border-left:5px solid #d32f2f;border-radius:10px;padding:12px 16px;text-align:left;display:inline-block;margin:6px 0 18px}</style>
+${
+  bad
+    ? `<svg class=ic viewBox="0 0 100 100" style=stroke:#d32f2f><circle cx=50 cy=50 r=45 /><path d="M34 34l32 32M66 34l-32 32"/></svg><h1 style=color:#d32f2f>Payment failed</h1><p>Sorry ${esc(r.name)}, your payment could not be completed.</p>
+<p><a class=btn href="/">Back to home</a></p>`
+    : `<svg class=ic viewBox="0 0 100 100" style=stroke:#e8a400><circle cx=50 cy=50 r=45 /><path d="M50 26v26l16 10"/></svg><h2>Payment not confirmed yet</h2><p>If money was debited, please do not pay again.</p>`
+}
+${
+  !bad
+    ? `<p>Registration ID<br><b style=font-size:22px>${esc(r.id)}</b></p>
+<p><a class=btn href="/pay/${esc(r.id)}${esc(qs)}">Go to payment</a> <a class="btn ghost" href="">Check again</a> <a class="btn ghost" href="/">Back to home</a></p>`
+    : ''
+}`;
+}
+v.innerHTML=`<div class=c>${inner}</div>`;
+})();
+</script>

@@ -1,0 +1,45 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>JM Alumni Meet 2027</title>
+<style>*{box-sizing:border-box}body{margin:0;padding:16px;font:16px/1.5 system-ui,"Noto Sans Malayalam",sans-serif;background:#bfeaf2;min-height:100vh;color:#12303f}
+.card{position:relative;overflow:hidden;background:#fff;max-width:820px;margin:24px auto;padding:40px;border-radius:24px;box-shadow:0 18px 50px #2d669722}.c{text-align:center}h1,h2,h3{color:#2d6697}
+.logo{width:180px;border-radius:18px}.date{color:#2d6697;font-weight:800;font-size:15px;letter-spacing:3px;margin:4px 0}
+.btn{display:inline-block;background:#327ea3;color:#fff;border:0;border-radius:40px;padding:14px 44px;font:700 16px system-ui;text-decoration:none;cursor:pointer}
+h3{background:#d3eef7;color:#2d6697;padding:12px 18px;border-radius:12px;margin:36px 0 6px;font-size:17px}
+.row{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center;padding:18px 4px}.row b{font-size:15px}.row small{display:block;color:#587a8a}
+.row label{margin-right:18px;white-space:nowrap}input:not([type=checkbox],[type=radio]),select{width:100%;padding:13px;border:1px solid #a9d2e2;border-radius:10px;font:16px system-ui;background:#f7fcfe}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+img{max-width:100%;height:auto}h1{font-size:clamp(24px,6.5vw,34px);line-height:1.15}
+@media(max-width:640px){body{padding:10px}.card{padding:22px 16px;margin:6px auto;border-radius:18px}.row{grid-template-columns:1fr;gap:6px;padding:12px 2px}
+.row label{display:block;white-space:normal;margin:6px 0}.logo{width:130px}.date{font-size:13px;letter-spacing:2px}h3{margin:26px 0 4px;padding:10px 14px;font-size:16px}
+.c .btn{display:block;width:100%;max-width:340px;margin:10px auto 0;padding:14px 20px}.g{grid-template-columns:1fr}table{font-size:13px}}
+@media(max-width:380px){.card{padding:18px 12px}}</style>
+<div id=v class="card ticket" style="max-width:420px;padding:0"></div>
+<script>
+(async()=>{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=location.pathname.split('/')[2],qs=location.search,v=document.getElementById('v');
+const r=await fetch('/api/pay/'+id+qs);
+if(!r.ok){document.body.textContent=await r.text();return}
+const d=await r.json();
+if(d.redirect){location.replace(d.redirect);return}
+v.innerHTML=`<style>body{display:flex;align-items:center;justify-content:center}.ticket{width:100%}
+.th{background:#327ea3;color:#fff;text-align:center;padding:30px 24px 26px;border-bottom:6px solid #f5a623}
+.th img{width:84px;height:84px;border-radius:50%;background:#fff;padding:3px;border:3px solid #f5a623}.th h1{color:#fff;font-size:26px;margin:12px 0 2px}.th p{margin:0;color:#d8f1fa;font-weight:600}
+.who{padding:22px 28px}.who div{display:flex;justify-content:space-between;gap:16px;padding:6px 0}.who span{color:#587a8a}.who b{text-align:right;overflow-wrap:anywhere}
+.tear{position:relative;border-top:2px dashed #a9d2e2}.tear:before,.tear:after{content:"";position:absolute;top:-15px;width:28px;height:28px;border-radius:50%;background:#e4f6fb}.tear:before{left:-14px}.tear:after{right:-14px}
+.amt{text-align:center;padding:24px 28px 28px}.amt p{margin:0;color:#587a8a}.amt strong{display:block;font-size:64px;line-height:1.1;color:#2d6697;margin:4px 0 18px}
+.amt .btn{width:100%;font-size:18px;padding:16px;box-shadow:0 8px 20px #2d669740}.amt .btn:hover{background:#286a89}.amt .btn:focus-visible{outline:3px solid #f5a623;outline-offset:3px}.amt .btn:disabled{opacity:.7;cursor:wait}
+.amt small{display:block;margin-top:14px;color:#587a8a}</style>
+<div class=th><img src=/logo.png alt="JM logo"><h1>Alumni Meet 2027</h1><p>Sunday, 24 January 2027</p></div>
+<div class=who><div><span>Name</span><b>${esc(d.name)}</b></div><div><span>Registration ID</span><b>${esc(d.id)}</b></div></div>
+<div class=tear></div>
+<form class=amt method=post>
+<p>Registration fee</p><strong>₹${d.fee}</strong>
+<button class=btn>Pay Now</button>
+<small>Your registration is confirmed once the payment is complete.</small></form>`;
+const f=v.querySelector('.amt');
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='Opening payment…';
+try{const x=await fetch('/api/pay/'+id+qs,{method:'POST'});if(!x.ok)throw 0;location.href=(await x.json()).redirect}
+catch(_){document.body.textContent='Something went wrong. Please try again.'}});
+addEventListener('pageshow',()=>{const b=document.querySelector('.amt button');if(b){b.disabled=false;b.textContent='Pay Now'}});
+})();
+</script>
